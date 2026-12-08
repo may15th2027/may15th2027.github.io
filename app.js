@@ -849,7 +849,7 @@
         // (a number in front only sets the order on the shelf; it isn't shown)
         title: name.split("-")[0].trim().replace(/^\d+[\s._)]+/, "") || name,
         note: name.includes("-") ? name.slice(name.indexOf("-") + 1).trim() : "",
-        photos: by[name].sort(natural).map((p) => ({ src: url(ROOT + p), key: p, caption: p.split("/").pop().replace(IMG, "") })),
+        photos: by[name].sort(natural).map((p) => ({ src: url(ROOT + p), key: p, caption: p.split("/").pop().replace(IMG, "").replace(/^\d+[\s._)-]+/, "") })), // "3 Game on.png" -> "Game on"
       }));
     }
     // local preview server (VS Code Live Server, python -m http.server...): read the folder listings
@@ -1243,8 +1243,11 @@
       ? "Your RSVP is in. We can't wait to celebrate with you at Duke Chapel on May 15, 2027! ♥"
       : "We'll miss you dearly, but thank you for letting us know. Sending love! 💌";
     sfx.fanfare();
+    confetti(yes ? ["♥", "💖", "🌸", "✨", "💍", "🎉"] : ["💌", "♥", "🌸"]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function confetti(bits) {
     const box = $("#confetti");
-    const bits = yes ? ["♥", "💖", "🌸", "✨", "💍", "🎉"] : ["💌", "♥", "🌸"];
     for (let i = 0; i < 60; i++) {
       const c = document.createElement("i");
       c.textContent = bits[i % bits.length];
@@ -1254,7 +1257,6 @@
       box.appendChild(c);
       setTimeout(() => c.remove(), 3600);
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   $("#againBtn").addEventListener("click", () => {
     $("#rsvpDone").hidden = true; form.hidden = false; go(1); sfx.blip();

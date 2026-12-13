@@ -127,7 +127,8 @@ kbd { font-family: inherit; background: var(--parch); border: 2px solid var(--wo
 @keyframes blink { 50% { opacity: .55; } }
 
 /* ---------- HUD ---------- */
-.hud { position: fixed; right: 12px; bottom: 12px; z-index: 60; }
+.hud { position: fixed; right: 12px; bottom: 12px; z-index: 60; pointer-events: none; }
+.hud > * { pointer-events: auto; }
 .hud-btn {
   font: 600 16px var(--font); color: var(--parch); background: rgba(59,36,20,.85);
   border: 3px solid var(--wood-dark); padding: 6px 10px; cursor: var(--cur-click);

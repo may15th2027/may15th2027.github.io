@@ -21,7 +21,7 @@
  *   Comments — comments under gallery photos ("photo" = the photo's file inside assets/gallery/)
  * To remove a message or comment from the website, type anything (e.g. x) in its "hide" column.
  */
-const HEADERS = ["timestamp", "name", "email", "attending", "guests", "party", "dietary", "song", "message", "know"];
+const HEADERS = ["timestamp", "name", "email", "attending", "guests", "party", "dietary", "song", "message", "know", "travel"];
 const NOTE_HEADERS = ["time", "id", "photo", "name", "text", "hide"];
 
 function json(o) {
@@ -40,6 +40,10 @@ function tab(name, headers) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(headers);
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < headers.length) {
+    // a column was added to the list later (e.g. "travel"): add its name to the header row
+    sheet.getRange(1, sheet.getLastColumn() + 1, 1, headers.length - sheet.getLastColumn())
+      .setValues([headers.slice(sheet.getLastColumn())]);
   }
   return sheet;
 }

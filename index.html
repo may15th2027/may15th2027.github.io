@@ -281,9 +281,9 @@
 
       <div class="panel parchment faq">
         <h3>Villager FAQ</h3>
-        <details><summary>Can I bring a plus-one?</summary><p>Your invitation lists everyone in your party. If it says "and guest," yes! Add them in the RSVP.</p></details>
         <details><summary>Are kids welcome?</summary><p>Please let us know in the RSVP and we'll do our best to accommodate.</p></details>
-        <details><summary>Is there parking?</summary><p>Yes — Duke has visitor parking near the Chapel. Details coming soon.</p></details>
+        <details><summary>Is there parking?</summary><p>Yes, Duke Chapel will have a designated parking area for the wedding. Details coming soon.</p></details>
+        <details><summary>Will there be a livestream?</summary><p>Yes! The ceremony at Duke Chapel will be streamed live for everyone who can't be there in person. We'll share the link here closer to the day.</p></details>
         <details><summary>When should I RSVP by?</summary><p data-i18n-html>Please RSVP by <b>March 1, 2027</b>.</p></details>
       </div>
     </section>
@@ -326,15 +326,6 @@
           <p class="drive-note">Times without traffic. Tap a place to see it on the map.</p>
         </div>
         <div class="ga-side">
-          <div class="panel parchment tips">
-            <h4>Getting there</h4>
-            <ul>
-            <li><span class="tip-ico" aria-hidden="true">🚕</span><span>Uber &amp; Lyft work all over the Triangle, the easiest way to get around on the wedding day.</span></li>
-            <li><span class="tip-ico" aria-hidden="true">🚗</span><span>Rental cars are at RDU Airport, handy if you want to explore.</span></li>
-            <li><span class="tip-ico" aria-hidden="true">🅿️</span><span>Visitor parking near Duke Chapel. Details coming soon.</span></li>
-            <li><span class="tip-ico" aria-hidden="true">🔥</span><span>The after party is ~30 min away: plan your ride home or pick a designated driver.</span></li>
-            </ul>
-          </div>
           <div class="panel parchment tips">
             <h4>Weather in mid-May</h4>
             <ul>
@@ -410,6 +401,15 @@
         <!-- Step 4 -->
         <fieldset class="step" data-step="4" hidden>
           <legend>Final touches</legend>
+          <div class="if-yes">
+            <div class="field-lbl">🧭 How will you get here?</div>
+            <div class="choices choices-sm" role="radiogroup" aria-label="How will you get here?">
+              <label class="choice"><input type="radio" name="travel" value="Flying in" /><span><b>✈️ Flying in</b></span></label>
+              <label class="choice"><input type="radio" name="travel" value="Driving" /><span><b>🚗 Driving</b></span></label>
+              <label class="choice"><input type="radio" name="travel" value="Already local" /><span><b>🏡 Already local</b></span></label>
+              <label class="choice"><input type="radio" name="travel" value="Not sure yet" /><span><b>🤔 Not sure yet</b></span></label>
+            </div>
+          </div>
           <label class="if-yes">🎵 Song request — what gets you on the dance floor?<input name="song" placeholder="Song – Artist" /></label>
           <label>💌 A message for Chin-Yi &amp; Sixuan<textarea name="message" rows="4" placeholder="Write something sweet..."></textarea></label>
           <div class="err" data-err="4"></div>

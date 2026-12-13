@@ -50,10 +50,11 @@ window.WEDDING_CONFIG = {
   // (home / story / gallery / board / wedding / travel / rsvp). Leave the list empty [] to hide the sign.
   // (Add the Chinese for a new line in i18n.js, or it stays in English.)
   announcements: [
-    { text: "💌 Please RSVP by March 1, 2027!", go: "rsvp" },
-    { text: "⛪ May 15, 2027 · Duke Chapel, Durham, NC", go: "wedding" },
-    { text: "✈️ Coming from far away? See the Travel page", go: "travel" },
-    { text: "📸 New photos in the Gallery. Leave us a comment!", go: "gallery" },
+    //{ text: "💌 Please RSVP by March 1, 2027!", go: "rsvp" },
+    //{ text: "⛪ May 15, 2027 · Duke Chapel, Durham, NC", go: "wedding" },
+    { text: "📺 Can't make it? The ceremony at Duke Chapel will be livestreamed. Link coming soon!", go: "wedding" },
+    //{ text: "✈️ Coming from far away? See the Travel page", go: "travel" },
+    //{ text: "📸 New photos in the Gallery. Leave us a comment!", go: "gallery" },
     "🐾 Leia says: don't forget to RSVP!",
   ],
 

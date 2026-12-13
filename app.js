@@ -309,7 +309,7 @@
     const val = (k) => Math.max(0, Math.min(10, +st[k] || 0));
     const shape = STATS.map(([k], i) => pt(i, (R * val(k)) / 10).join(",")).join(" ");
     const axes = STATS.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="0" y1="0" x2="${x}" y2="${y}"/>`; }).join("");
-    const labels = STATS.map(([k, tip], i) => {
+    const labels = STATS.map(([k], i) => {
       const [x, y] = pt(i, R + 20), anchor = Math.abs(x) < 5 ? "middle" : x > 0 ? "start" : "end";
       const [dx, dy] = pt(i, (R * val(k)) / 10);
       return `<g class="hex-stat" data-s="${i}">` +
@@ -652,12 +652,6 @@
       if (typing) { clearInterval(typing); typing = null; }
       if (line > 0) { line--; say(true); return; }
       if (ch > 0) load(ch - 1, part(ch - 1).lines.length - 1, true);
-    }
-    function toast(msg) {
-      const t = document.createElement("div");
-      t.className = "toast"; t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(() => t.remove(), 2600);
     }
 
     // RSVP pop-up shown when a story ends
@@ -1017,7 +1011,7 @@
     const mapSrc = () => `assets/map-${(window.I18N && I18N.lang) || "en"}.webp`;
     const setMap = () => { if (mapImg.getAttribute("src") !== mapSrc()) mapImg.src = mapSrc(); };
     setMap();
-    let spot = null, tries = 0;
+    let spot = null;
     const EXT = ["jpg", "png", "webp"];
     function mapCrop(b) {
       // the photo frame is 4:3 like the map, so a square region in % of the map fills it
@@ -1219,6 +1213,7 @@
         .map((p, i) => (p.dietary ? `${p.name || "Guest " + (i + 1)}: ${p.dietary}` : ""))
         .filter(Boolean)
         .join("; "),
+      travel: yes ? form.elements.travel.value : "",
       song: yes ? form.elements.song.value.trim() : "",
       message: form.elements.message.value.trim(),
     };

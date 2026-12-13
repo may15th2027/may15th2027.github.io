@@ -340,12 +340,6 @@ h3 { font-size: 28px; margin: 0 0 14px; }
   .party:not(:has(.char-vs)) .char-info { align-content: start; }
   .party:not(:has(.char-vs)) .char-hex { align-self: start; }
 }
-.toast {
-  position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 95;
-  background: var(--ink); color: #ffd56b; font: 600 18px var(--font); padding: 10px 18px;
-  box-shadow: 0 0 0 3px #ffd56b, 0 6px 0 3px rgba(0,0,0,.3); animation: toastIn 2.6s steps(8) forwards; white-space: nowrap;
-}
-@keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, -10px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
 
 /* 3+ characters: even columns, slightly smaller portraits */
 .party:not(:has(.char-vs)) { grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 26px 22px; align-items: stretch; }

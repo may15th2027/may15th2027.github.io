@@ -1100,6 +1100,11 @@
       else if (e.key === "ArrowRight") step(1);
     });
     document.addEventListener("langchange", () => { setMap(); if (!pop.hidden) { fill(); if (img.hidden) mapCrop(spot); } });
+    // "Drive times" under the map: a place opens it on the map
+    $$("[data-map-pin]").forEach((g) => g.addEventListener("click", () => {
+      const b = $(`.map-area [data-pin="${g.dataset.mapPin}"]`);
+      if (b) { sfx.select(); open(b); }
+    }));
   })();
 
   /* ================= RSVP ================= */

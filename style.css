@@ -990,3 +990,23 @@ html:lang(zh-Hans) { --font: "Pixelify Sans", "VT323", "Microsoft YaHei", "PingF
 .char:focus-visible { outline: 3px dashed var(--pink-dark); outline-offset: 6px; }
 .char-ig { color: var(--pink-dark); font-weight: 700; text-decoration: none; overflow-wrap: break-word; cursor: var(--cur-click); }
 .char-ig:hover, .char-ig:focus-visible { text-decoration: underline; }
+
+/* ===== Travel: getting around (drive times, tips, weather) under the map ===== */
+.getting-around { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; }
+.ga-side { display: grid; gap: 20px; }
+.getting-around h4 { margin: 0 0 10px; font-size: 22px; }
+.getting-around ul { list-style: none; margin: 0; padding: 0; }
+.drives { padding: 18px; }
+.drives li + li { border-top: 2px dashed rgba(59,36,20,.25); }
+.drive { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 6px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: var(--cur-click); }
+.drive:hover, .drive:focus-visible { background: rgba(240,143,135,.18); outline: none; }
+.drive-ico { flex: none; width: 34px; font-size: 22px; text-align: center; }
+.drive-name { flex: 1; min-width: 0; font-weight: 700; }
+.drive-name small { font-weight: 400; opacity: .75; }
+.drive-time { flex: none; font: 700 16px var(--font-read); background: var(--ink); color: var(--parch); padding: 3px 9px; }
+.drive-note { margin: 10px 0 0; font-size: 15px; opacity: .75; }
+.tips { padding: 18px; }
+.tips li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; }
+.tips li:last-child { margin: 0; }
+.tip-ico { flex: none; width: 28px; text-align: center; font-size: 20px; }
+@media (max-width: 860px) { .getting-around { grid-template-columns: 1fr; } }
